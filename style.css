@@ -1,0 +1,111 @@
+/* Wszystkie kolory powstają z jednego odcienia (--hue),
+   który script.js losuje przy każdym uruchomieniu strony. */
+:root {
+  --hue: 250;
+  --page-background: oklch(0.91 0.055 var(--hue));
+  --panel-background: oklch(0.98 0.012 var(--hue));
+  --text-color: oklch(0.25 0.05 var(--hue));
+  --accent: oklch(0.43 0.12 var(--hue));
+  --accent-text: #ffffff;
+  --error-color: #a81220;
+}
+
+[data-bs-theme="dark"] {
+  --page-background: oklch(0.22 0.04 var(--hue));
+  --panel-background: oklch(0.29 0.045 var(--hue));
+  --text-color: oklch(0.94 0.015 var(--hue));
+  --accent: oklch(0.82 0.1 var(--hue));
+  --accent-text: #14141a;
+  --error-color: #ffa3a8;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--page-background);
+  color: var(--text-color);
+  transition: background-color 0.3s;
+}
+
+/* Nagłówek */
+.portal-title {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Przyciski */
+.btn-portal,
+.btn-portal:hover,
+.btn-portal:active {
+  background-color: var(--accent) !important;
+  color: var(--accent-text) !important;
+}
+
+.btn-portal:hover {
+  filter: brightness(1.12);
+}
+
+.btn-outline-portal,
+.btn-outline-portal:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-outline-portal:hover {
+  background-color: var(--panel-background);
+}
+
+.btn:focus-visible,
+.form-control:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent) 40%, transparent);
+}
+
+/* Logowanie */
+.panel {
+  background-color: var(--panel-background);
+  border-radius: 1rem;
+}
+
+.login-message {
+  min-height: 1.5em;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.login-message.is-error {
+  color: var(--error-color);
+}
+
+/* Ciekawostka */
+.fun-fact {
+  background-color: var(--accent);
+  color: var(--accent-text);
+  border-radius: 1rem;
+}
+
+/* Karty gier */
+.game-card {
+  background-color: var(--panel-background);
+  color: var(--text-color);
+  border: 0;
+  border-radius: 1rem;
+}
+
+.game-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.game-genre {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+}

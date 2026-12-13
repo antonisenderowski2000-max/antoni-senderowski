@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pl" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mini-portal o grach komputerowych: polecane tytuły i ciekawostki.">
+  <meta name="author" content="Antoni Senderowski">
+  <title>Portal o grach komputerowych</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+
+  <!-- Bootstrap, a po nim własne style -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- A. Sekcja powitalna -->
+  <header class="container py-4">
+    <div class="d-flex justify-content-end">
+      <button id="themeButton" type="button" class="btn btn-outline-portal">Ciemne tło</button>
+    </div>
+    <div class="row align-items-center g-4 py-4">
+      <div class="col-lg-7">
+        <h1 class="portal-title">Portal o grach komputerowych</h1>
+        <p class="lead mb-0">Dziewięć gier, które warto znać, i garść ciekawostek o ich powstawaniu.</p>
+      </div>
+
+      <!-- D. Logowanie użytkownika -->
+      <div class="col-lg-5">
+        <section class="panel p-4" aria-labelledby="loginHeading">
+          <h2 id="loginHeading" class="h5">Logowanie</h2>
+          <form id="loginForm" novalidate>
+            <label for="loginInput" class="form-label">Twój login</label>
+            <div class="input-group">
+              <input id="loginInput" type="text" class="form-control" maxlength="20"
+                     autocomplete="username" aria-describedby="loginMessage">
+              <button type="submit" class="btn btn-portal">Zaloguj się</button>
+            </div>
+          </form>
+          <p id="loginMessage" class="login-message mt-3 mb-0" role="status"></p>
+        </section>
+      </div>
+    </div>
+  </header>
+
+  <main class="container pb-5">
+    <!-- E. Element losowy -->
+    <section class="fun-fact p-4 mb-5" aria-labelledby="factHeading">
+      <h2 id="factHeading" class="h6 mb-2">Ciekawostka na dziś</h2>
+      <p id="funFact" class="fs-5 mb-0"></p>
+    </section>
+
+    <!-- B. Lista elementów portalu (karty tworzy script.js) -->
+    <section aria-labelledby="gamesHeading">
+      <h2 id="gamesHeading" class="mb-4">Polecane gry</h2>
+      <div id="gameList" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"></div>
+    </section>
+
+    <noscript><p class="mt-4">Włącz JavaScript, aby zobaczyć listę gier.</p></noscript>
+  </main>
+
+  <footer class="container py-4 text-center">
+    <small>Autor: Antoni Senderowski, 2026</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
